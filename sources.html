@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101827"><title>Source Registry · TaskHarvest AI</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./sources.css"></head>
+<body>
+<header class="top"><div><div class="brand">✳ TaskHarvest <span>AI</span></div><p>Source registry · policy and connector readiness</p></div><span class="local">MVP 0.2</span></header>
+<main>
+<nav class="navlinks"><a href="./index.html">← Task dashboard</a><a class="active" href="./sources.html">Source registry</a></nav>
+<section class="notice"><strong>Important</strong><p>Adding a source does not mean its platform permits bots. Keep every source on Manual only until you personally verify the current official terms and API documentation. Never store passwords, API keys, cookies, or payout credentials here.</p></section>
+<section class="panel">
+<div class="section-head"><div><h2>Register a platform</h2><p>Save official policy references before considering any connector.</p></div></div>
+<form id="sourceForm">
+<label>Platform / source name<input id="name" required maxlength="80" placeholder="Platform name"></label>
+<label>Official website<input id="website" type="url" required placeholder="https://official-site.example"></label>
+<div class="two">
+<label>Official API documentation URL<input id="apiDocs" type="url" placeholder="https://..."></label>
+<label>Terms / automation policy URL<input id="termsUrl" type="url" placeholder="https://..."></label>
+</div>
+<div class="two">
+<label>Participation / country eligibility<select id="eligibility"><option value="unknown">Not verified</option><option value="eligible">Verified eligible</option><option value="ineligible">Not eligible</option></select></label>
+<label>Automation permission<select id="permission"><option value="manual">Manual only / not verified</option><option value="allowed">Official API automation explicitly allowed</option><option value="prohibited">Automation prohibited</option></select></label>
+</div>
+<label>Notes / evidence reviewed<input id="notes" maxlength="240" placeholder="Short note and date checked"></label>
+<button type="submit">Save source record</button>
+</form>
+</section>
+<section class="panel"><div class="section-head"><div><h2>Registered sources</h2><p>Readiness is a checklist, not a guarantee or legal determination.</p></div><span class="pill" id="sourceCount">0 sources</span></div><div id="sourceList" class="tasks"><div class="empty">No sources registered yet.</div></div></section>
+</main>
+<footer>TaskHarvest AI · Source records are stored locally in this browser only.</footer>
+<script src="./sources.js"></script>
+</body></html>
