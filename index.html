@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Track legitimate micro-work and verified earnings in one place."><title>TaskHarvest AI</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top"><div><div class="brand">✳ TaskHarvest <span>AI</span></div><p>One place to track legitimate micro-work and verified earnings.</p></div><span class="local">LOCAL MVP</span></header>
+<main>
+<section class="stats">
+ <article><small>Paid earnings</small><strong id="approved">₹0.00</strong><em>Only tasks actually paid</em></article>
+ <article><small>Pending estimate</small><strong id="pending">₹0.00</strong><em>Not counted as earned</em></article>
+ <article><small>Tracked tasks</small><strong id="count">0</strong><em>Across all sources</em></article>
+</section>
+<section class="panel">
+ <div class="section-head"><div><h2>Add a task</h2><p>Record a real task from a platform that permits your participation.</p></div></div>
+ <form id="taskForm">
+  <label>Task title<input id="title" required maxlength="100" placeholder="e.g. Review a public dataset"></label>
+  <div class="two">
+   <label>Source / platform<input id="source" required maxlength="60" placeholder="Platform name"></label>
+   <label>Expected reward (₹)<input id="reward" type="number" min="0" step="0.01" required placeholder="0.50"></label>
+  </div>
+  <label>Task URL (optional)<input id="url" type="url" placeholder="https://..."></label>
+  <label>Terms / eligibility checked?
+   <select id="terms"><option value="no">Not checked yet</option><option value="yes">Yes — participation is allowed</option></select>
+  </label>
+  <button type="submit">Add to task queue</button>
+ </form>
+</section>
+<section class="panel">
+ <div class="section-head"><div><h2>Task queue</h2><p>Move tasks through an evidence-based workflow.</p></div>
+ <select id="filter" aria-label="Filter tasks"><option value="all">All statuses</option><option>Queued</option><option>In progress</option><option>Submitted</option><option>Approved</option><option>Rejected</option><option>Paid</option></select></div>
+ <div id="tasks" class="tasks"><div class="empty">No tasks yet. Add a legitimate task above to begin.</div></div>
+</section>
+<section class="notice"><strong>Safety & honesty</strong><p>This MVP does not scrape websites, click ads, create fake engagement, bypass CAPTCHAs, or claim income automatically. A task is counted as earned only after you mark it paid. Check each platform's terms before using automation.</p></section>
+</main>
+<footer>TaskHarvest AI · MVP 0.1 · Data stays in this browser (localStorage).</footer>
+<script src="./app.js"></script>
+</body></html>
